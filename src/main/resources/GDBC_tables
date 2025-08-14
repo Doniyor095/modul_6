@@ -1,0 +1,18 @@
+create table Users(
+    id serial not null primary key,
+    name varchar,
+    password varchar
+);
+
+create table categories(
+    id serial not null primary key,
+    name varchar
+);
+
+create table expenses(
+    id serial not null primary key,
+    user_id integer references Users(id),
+    category_id integer references categories(id),
+    amount numeric(10,2) default 0
+
+);
